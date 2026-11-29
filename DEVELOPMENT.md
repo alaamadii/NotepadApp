@@ -31,7 +31,7 @@ dotnet build NotepadApp.sln --configuration Release
 dotnet run --project src/NotepadApp/NotepadApp.csproj
 ```
 
-The current PR 00 application opens a basic empty `MainForm`. The complete interface and note behavior are planned for later stages.
+The current PR 01 application opens the complete `MainForm` interface shell. Its action controls are intentionally not connected to note behavior until later stages.
 
 ## Test
 

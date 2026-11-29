@@ -2,7 +2,7 @@
 
 A local notes manager built with C#, .NET 10, and Windows Forms for the YMH219 Object-Oriented Programming course. The completed application will demonstrate classes, collections, file I/O, JSON serialization, validation, and error handling without a database or backend.
 
-> Project status: PR 00 foundation. The solution, base model, storage contract, documentation, test project, and CI configuration exist. Note management and persistence are not implemented yet.
+> Project status: PR 01 interface shell. The solution now includes a responsive notes sidebar, editor workspace, action controls, initial empty state, documentation, tests, and CI. Note management and persistence are not implemented yet.
 
 ## Student Information
 
@@ -10,6 +10,12 @@ A local notes manager built with C#, .NET 10, and Windows Forms for the YMH219 O
 - Student number: **TODO: add student number**
 
 ## Planned Features
+
+### Interface foundation
+
+- [x] Responsive main window with notes sidebar and editor workspace.
+- [x] Empty-state, metadata, note-count, and application-status presentation.
+- [x] Accessible control names, keyboard tab order, and resizing support.
 
 ### Mandatory
 
@@ -81,6 +87,6 @@ Real screenshots will be added after the user interface is implemented and manua
 
 ## Current Limitations
 
-- The PR 00 form is intentionally empty.
+- The PR 01 interface is present, but its action controls are intentionally not connected to business logic yet.
 - CRUD, validation, JSON persistence, TXT export, search, and autosave are not implemented.
 - Student information and real screenshots still need to be supplied before submission.

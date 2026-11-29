@@ -16,7 +16,17 @@ INoteRepository <----- JsonNoteRepository -----> notes.json
    +-------------> TextExportService ----------> exported .txt file
 ```
 
-`NoteService`, `JsonNoteRepository`, `TextExportService`, and `NoteValidator` are planned components and are not implemented in PR 00.
+The `MainForm` interface shell is implemented. `NoteService`, `JsonNoteRepository`, `TextExportService`, and `NoteValidator` remain planned components.
+
+## MainForm Regions
+
+`MainForm` uses standard WinForms layout containers so it remains readable at its default and minimum sizes.
+
+- **Notes sidebar:** application heading, New Note button, search input, notes `ListBox`, empty-state message, and note count.
+- **Editor workspace:** note title, creation and modification metadata, `RichTextBox` content editor, and Save, Export TXT, and Delete buttons.
+- **Status area:** a bottom `StatusStrip` that reports the current application state without claiming that unsaved functionality exists.
+
+The designer file owns control creation and layout. `MainForm.cs` owns presentation-only state initialization. Business operations will be delegated to services in later PRs rather than placed in UI event handlers.
 
 ## Component Responsibilities
 

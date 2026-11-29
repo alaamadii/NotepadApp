@@ -6,7 +6,7 @@ Tests protect the note model, validation rules, note operations, serialization, 
 
 ## Automated Tests
 
-The xUnit project is `tests/NotepadApp.Tests`. PR 00 includes a model test that verifies a new note receives a usable identity, empty text values, and initialization timestamps.
+The xUnit project is `tests/NotepadApp.Tests`. Tests currently verify the `Note` model defaults and the `MainForm` interface shell's safe empty state, action availability, and minimum-size layout.
 
 Run all tests:
 
