@@ -4,6 +4,10 @@
 
 Build a local Windows Forms notes manager that demonstrates object-oriented programming, file I/O, collections, and serialization. Notes must remain available after the application is closed and reopened.
 
+## Interface Shell Status
+
+PR 01 provides the responsive `MainForm` structure: notes navigation, search input, empty-state presentation, title and content editors, metadata, action buttons, and a status area. The controls begin in a safe empty state. Their CRUD, search, persistence, and export behavior remains planned, so the functional requirements below are not marked complete.
+
 ## Mandatory Requirements
 
 | ID | Requirement | Acceptance criterion | Status |
