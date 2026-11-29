@@ -57,6 +57,7 @@ A local notes manager built with C#, .NET 10, and Windows Forms for the YMH219 O
 |   |-- Services/                Note operations and export
 |   `-- Validation/              Input rules
 |-- tests/NotepadApp.Tests/      xUnit tests
+|-- docs/                        Architecture, decisions, requirements, development, and testing
 |-- .github/workflows/ci.yml     Windows build and test workflow
 `-- NotepadApp.sln               Visual Studio solution
 ```
@@ -72,7 +73,13 @@ dotnet test NotepadApp.sln --configuration Release
 dotnet run --project src/NotepadApp/NotepadApp.csproj
 ```
 
-More detail is available in [DEVELOPMENT.md](DEVELOPMENT.md), [ARCHITECTURE.md](ARCHITECTURE.md), and [TESTING.md](TESTING.md).
+Project documentation:
+
+- [Development guide](docs/DEVELOPMENT.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Design decisions](docs/DECISIONS.md)
+- [Requirements](docs/REQUIREMENTS.md)
+- [Testing strategy](docs/TESTING.md)
 
 ## Planned Local Storage
 
