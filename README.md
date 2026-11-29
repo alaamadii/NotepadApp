@@ -2,7 +2,7 @@
 
 A local notes manager built with C#, .NET 10, and Windows Forms for the YMH219 Object-Oriented Programming course. The completed application will demonstrate classes, collections, file I/O, JSON serialization, validation, and error handling without a database or backend.
 
-> Project status: PR 01 interface shell. The solution now includes a responsive notes sidebar, editor workspace, action controls, initial empty state, documentation, tests, and CI. Note management and persistence are not implemented yet.
+> Project status: feature complete. All mandatory assignment requirements plus search and automatic saving are implemented and covered by automated and manual verification.
 
 ## Student Information
 
@@ -19,21 +19,21 @@ A local notes manager built with C#, .NET 10, and Windows Forms for the YMH219 O
 
 ### Mandatory
 
-- [ ] Add a note with a title and content.
-- [ ] List all notes.
-- [ ] Edit a note.
-- [ ] Delete a note.
-- [ ] Save notes to JSON.
-- [ ] Load notes automatically at startup.
-- [ ] Export a selected note to TXT.
-- [ ] Handle missing, corrupt, and unwritable files.
+- [x] Add a note with a title and content.
+- [x] List all notes.
+- [x] Edit a note.
+- [x] Delete a note with confirmation.
+- [x] Save notes to JSON after every successful change.
+- [x] Load notes automatically at startup.
+- [x] Export a selected note to UTF-8 TXT.
+- [x] Handle missing, corrupt, and unwritable files.
 - [x] Define a `Note` class with identity, text, and timestamps.
-- [ ] Manage notes in a collection.
+- [x] Manage notes in a `List<Note>` collection.
 
 ### Optional, after mandatory work
 
-- [ ] Search by title or content.
-- [ ] Save automatically after successful changes.
+- [x] Search by title or content.
+- [x] Save automatically after successful changes.
 - [ ] Categories.
 - [ ] Tags.
 - [ ] Rich-text formatting.
@@ -42,7 +42,7 @@ A local notes manager built with C#, .NET 10, and Windows Forms for the YMH219 O
 
 - C# and .NET 10
 - Windows Forms
-- `System.Text.Json` and `System.IO` (planned persistence)
+- `System.Text.Json` and `System.IO`
 - xUnit
 - GitHub Actions
 
@@ -81,19 +81,28 @@ Project documentation:
 - [Requirements](docs/REQUIREMENTS.md)
 - [Testing strategy](docs/TESTING.md)
 
-## Planned Local Storage
+## Local Storage
 
-Notes will be serialized to a local `notes.json` file using `System.Text.Json`. A missing file will be treated as a first run with no notes. Corrupt data and save failures will be reported without crashing or silently destroying the original file.
+Notes are serialized as readable JSON at:
+
+```text
+%LOCALAPPDATA%\YMH219\NotepadApp\notes.json
+```
+
+The repository writes a temporary file before replacing `notes.json`. A missing file is treated as a first run. If JSON is malformed, the application starts safely with an empty list, shows a warning, and preserves a timestamped `notes.corrupt-*.json` copy for recovery.
 
 ## Screenshots
 
-Real screenshots will be added after the user interface is implemented and manually verified.
+### Notes and editor
 
-- TODO: main note list and editor screenshot.
-- TODO: create/edit note workflow screenshot.
+![Notepad application with a selected note](docs/screenshots/main-window.png)
+
+### Search by title or content
+
+![Notepad application showing filtered search results](docs/screenshots/search-notes.png)
 
 ## Current Limitations
 
-- The PR 01 interface is present, but its action controls are intentionally not connected to business logic yet.
-- CRUD, validation, JSON persistence, TXT export, search, and autosave are not implemented.
-- Student information and real screenshots still need to be supplied before submission.
+- Categories, tags, and rich-text formatting are optional and are not implemented.
+- Student name and student number still need to be supplied before submission.
+- Testing on a second physical computer and submission through Google Classroom remain manual student tasks.

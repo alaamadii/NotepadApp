@@ -2,11 +2,11 @@
 
 ## Goals
 
-Tests protect the note model, validation rules, note operations, serialization, recovery from invalid files, and TXT export. UI layout will be checked manually because the core assignment does not require a UI automation framework.
+Tests protect the note model, validation rules, note operations, automatic-save rollback, serialization, recovery from invalid files, TXT export, and the safe initial UI state.
 
 ## Automated Tests
 
-The xUnit project is `tests/NotepadApp.Tests`. Tests currently verify the `Note` model defaults and the `MainForm` interface shell's safe empty state, action availability, and minimum-size layout.
+The xUnit project is `tests/NotepadApp.Tests`. The suite contains 16 tests covering model defaults, validation, service CRUD/search/autosave behavior, JSON round trips and corrupt-file recovery, TXT export, and `MainForm` state/layout.
 
 Run all tests:
 
@@ -14,12 +14,15 @@ Run all tests:
 dotnet test NotepadApp.sln --configuration Release
 ```
 
-## Planned Test Areas
+## Covered Test Areas
 
-- `NoteValidator`: required title/content and boundary cases.
-- `NoteService`: add, update, delete, list, and search behavior.
-- `JsonNoteRepository`: round-trip serialization, missing file, malformed JSON, and file errors.
-- `TextExportService`: expected text output and write failures.
+- `NoteValidator`: required title/content and valid input.
+- `NoteService`: create, update, delete, search, automatic save, and rollback on save failure.
+- `JsonNoteRepository`: round-trip serialization, missing file, and malformed JSON recovery.
+- `TextExportService`: UTF-8 metadata and content output.
+- `MainForm`: safe empty state, action availability, New Note transition, and minimum-size layout.
+
+An end-to-end Windows UI Automation check also created three notes through the real controls, searched by title/content, restarted the application, and confirmed all three notes reloaded. Its real screenshots are stored in `docs/screenshots`.
 
 ## Manual Checks
 

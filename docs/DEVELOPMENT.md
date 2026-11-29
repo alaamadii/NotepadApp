@@ -31,7 +31,17 @@ dotnet build NotepadApp.sln --configuration Release
 dotnet run --project src/NotepadApp/NotepadApp.csproj
 ```
 
-The current PR 01 application opens the complete `MainForm` interface shell. Its action controls are intentionally not connected to note behavior until later stages.
+The application opens the complete `MainForm`, loads local notes, and connects all CRUD, search, persistence, and export actions.
+
+## Application Data
+
+Runtime note data is stored outside the repository at:
+
+```text
+%LOCALAPPDATA%\YMH219\NotepadApp\notes.json
+```
+
+Delete or move this file only when deliberately testing first-run or recovery behavior. Generated note data must not be committed.
 
 ## Test
 

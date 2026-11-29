@@ -16,7 +16,7 @@ INoteRepository <----- JsonNoteRepository -----> notes.json
    +-------------> TextExportService ----------> exported .txt file
 ```
 
-The `MainForm` interface shell is implemented. `NoteService`, `JsonNoteRepository`, `TextExportService`, and `NoteValidator` remain planned components.
+`MainForm`, `NoteService`, `JsonNoteRepository`, `TextExportService`, and `NoteValidator` are implemented.
 
 ## MainForm Regions
 
@@ -26,7 +26,7 @@ The `MainForm` interface shell is implemented. `NoteService`, `JsonNoteRepositor
 - **Editor workspace:** note title, creation and modification metadata, `RichTextBox` content editor, and Save, Export TXT, and Delete buttons.
 - **Status area:** a bottom `StatusStrip` that reports the current application state without claiming that unsaved functionality exists.
 
-The designer file owns control creation and layout. `MainForm.cs` owns presentation-only state initialization. Business operations will be delegated to services in later PRs rather than placed in UI event handlers.
+The designer file owns control creation and layout. `MainForm.cs` owns presentation state and thin event handlers. Business rules stay in `NoteService`, validation stays in `NoteValidator`, and file operations stay in repository/export classes.
 
 ## Component Responsibilities
 
@@ -43,11 +43,12 @@ The designer file owns control creation and layout. `MainForm.cs` owns presentat
 ## Planned Data Flow
 
 1. At startup, `MainForm` asks `NoteService` to load notes through `INoteRepository`.
-2. User actions are validated and applied to the in-memory collection.
-3. Successful changes are saved as JSON.
-4. The UI refreshes from the service's current collection.
-5. Export writes only the selected note and does not change application storage.
+2. `NoteService` keeps the working `List<Note>` and delegates validation to `NoteValidator`.
+3. Successful create, update, and delete operations automatically save the complete collection as JSON.
+4. If saving fails, `NoteService` rolls back the in-memory change before reporting the error.
+5. The UI refreshes and optionally filters the service collection by title or content.
+6. `TextExportService` writes only the selected note and does not change application storage.
 
 ## Error Boundary
 
-Repository and export code will translate expected file failures into results that the UI can explain. A missing storage file represents an empty first run. Corrupt data must not silently overwrite the original file.
+Repository and export code translate expected file failures into exceptions that the UI can explain. A missing storage file represents an empty first run. A malformed JSON file is copied to a timestamped recovery path before the application continues with an empty collection. Saves use a temporary file so a partial write does not directly replace the last valid JSON file.
