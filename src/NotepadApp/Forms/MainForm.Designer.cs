@@ -152,6 +152,7 @@ partial class MainForm
         btnNewNote.Text = "+  New Note";
         toolTip.SetToolTip(btnNewNote, "Create a new note");
         btnNewNote.UseVisualStyleBackColor = false;
+        btnNewNote.Click += BtnNewNote_Click;
         //
         // searchPanel
         //
@@ -168,7 +169,7 @@ partial class MainForm
         //
         // txtSearch
         //
-        txtSearch.AccessibleDescription = "Search notes by title or content when search is implemented";
+        txtSearch.AccessibleDescription = "Search notes by title or content";
         txtSearch.AccessibleName = "Search notes";
         txtSearch.BackColor = Color.White;
         txtSearch.BorderStyle = BorderStyle.None;
@@ -180,7 +181,8 @@ partial class MainForm
         txtSearch.PlaceholderText = "Search notes...";
         txtSearch.Size = new Size(256, 18);
         txtSearch.TabIndex = 0;
-        toolTip.SetToolTip(txtSearch, "Search will be available in a later project stage");
+        toolTip.SetToolTip(txtSearch, "Search notes by title or content");
+        txtSearch.TextChanged += TxtSearch_TextChanged;
         //
         // notesPanel
         //
@@ -211,6 +213,7 @@ partial class MainForm
         lstNotes.Name = "lstNotes";
         lstNotes.Size = new Size(280, 445);
         lstNotes.TabIndex = 0;
+        lstNotes.SelectedIndexChanged += LstNotes_SelectedIndexChanged;
         //
         // lblEmptyState
         //
@@ -383,6 +386,7 @@ partial class MainForm
         btnSave.Text = "Save";
         toolTip.SetToolTip(btnSave, "Save the current note");
         btnSave.UseVisualStyleBackColor = false;
+        btnSave.Click += BtnSave_Click;
         //
         // btnExport
         //
@@ -402,6 +406,7 @@ partial class MainForm
         btnExport.Text = "Export TXT";
         toolTip.SetToolTip(btnExport, "Export the current note as a TXT file");
         btnExport.UseVisualStyleBackColor = false;
+        btnExport.Click += BtnExport_Click;
         //
         // btnDelete
         //
@@ -421,6 +426,7 @@ partial class MainForm
         btnDelete.Text = "Delete";
         toolTip.SetToolTip(btnDelete, "Delete the current note");
         btnDelete.UseVisualStyleBackColor = false;
+        btnDelete.Click += BtnDelete_Click;
         //
         // statusStrip
         //
@@ -464,6 +470,7 @@ partial class MainForm
         Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "My Notes - Notepad App";
+        Shown += MainForm_Shown;
         splitMain.Panel1.ResumeLayout(false);
         splitMain.Panel2.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)splitMain).EndInit();

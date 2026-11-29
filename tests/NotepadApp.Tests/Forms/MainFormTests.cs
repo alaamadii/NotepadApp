@@ -1,5 +1,9 @@
+using System.Reflection;
 using System.Runtime.ExceptionServices;
 using NotepadApp.Forms;
+using NotepadApp.Services;
+using NotepadApp.Tests.Fakes;
+using NotepadApp.Validation;
 
 namespace NotepadApp.Tests.Forms;
 
@@ -10,7 +14,8 @@ public sealed class MainFormTests
     {
         RunInStaThread(() =>
         {
-            using var form = new MainForm();
+            var noteService = new NoteService(new InMemoryNoteRepository(), new NoteValidator());
+            using var form = new MainForm(noteService, new TextExportService());
 
             var btnNewNote = FindControl<Button>(form, "btnNewNote");
             var txtSearch = FindControl<TextBox>(form, "txtSearch");
@@ -37,6 +42,14 @@ public sealed class MainFormTests
             Assert.False(btnExport.Enabled);
             Assert.False(btnDelete.Enabled);
             Assert.Equal("Ready", statusLabel.Text);
+
+            RaiseClick(btnNewNote);
+
+            Assert.True(txtTitle.Enabled);
+            Assert.True(rtbContent.Enabled);
+            Assert.True(btnSave.Enabled);
+            Assert.False(btnExport.Enabled);
+            Assert.False(btnDelete.Enabled);
 
             form.Size = form.MinimumSize;
             form.PerformLayout();
@@ -67,6 +80,13 @@ public sealed class MainFormTests
     {
         Control match = Assert.Single(parent.Controls.Find(name, true));
         return Assert.IsType<TControl>(match);
+    }
+
+    private static void RaiseClick(Button button)
+    {
+        MethodInfo onClick = typeof(Button).GetMethod("OnClick", BindingFlags.Instance | BindingFlags.NonPublic)
+            ?? throw new InvalidOperationException("Button.OnClick could not be located.");
+        onClick.Invoke(button, new object[] { EventArgs.Empty });
     }
 
     private static void RunInStaThread(Action action)

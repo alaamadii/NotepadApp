@@ -35,3 +35,15 @@ Both the application and test project target `net10.0-windows`, so GitHub Action
 **Status:** Accepted
 
 New notes use local `DateTime` values because creation and modification dates are shown to the local desktop user. JSON serialization will preserve the complete timestamp value.
+
+## D007: Safe Local File Replacement
+
+**Status:** Accepted
+
+JSON is written to `notes.json.tmp` before it replaces `notes.json`. This reduces the chance of losing the last valid file during an interrupted write. Malformed JSON is copied to a timestamped recovery file and never silently overwritten during loading.
+
+## D008: Automatic Save with Rollback
+
+**Status:** Accepted
+
+Create, update, and delete operations save immediately. If persistence fails, `NoteService` rolls back the in-memory change so the visible collection does not claim that an unsaved operation succeeded.
